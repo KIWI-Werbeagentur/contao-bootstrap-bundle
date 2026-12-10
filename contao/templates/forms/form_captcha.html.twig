@@ -23,7 +23,7 @@
         .mergeWith(input_attributes)
         .setIfExists('placeholder', input_attributes.placeholder|default|insert_tag)
     }}>
-    <div id="captcha_text_{{ this.id }}" class="captcha_text form-text{% if this.class|default %} {{ this.class|default }}{% endif %}">{{ getQuestion.invoke() }}</div>
+    <div id="captcha_text_{{ this.id }}" class="captcha_text form-text{% if this.class|default %} {{ this.class|default }}{% endif %}">{{ getQuestion.invoke()|raw }}</div>
 
     {% if this.responsiveHelpBlock|default %}
         <div class="form-text" id="ctrl_{{ this.id }}_text">{{ this.responsiveHelpBlock|raw }}</div>

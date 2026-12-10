@@ -1,5 +1,5 @@
 
-<div class="<?= $this->prefix ?> form-group<?php if ($this->class): ?> <?= $this->class ?><?php endif; ?><?php if ($this->addBootstrap): ?> <?= $this->bootstrapClasses ?><?php endif; ?>">
+<div class="<?= $this->prefix ?> form-group<?php if ($this->class): ?> <?= $this->class ?><?php endif; ?> <?= $this->rowClasses ?? '' ?>">
   <div class="<?= $this->prefix ?> form-group">
     <?php $this->block('label'); ?>
     <?php $this->endblock(); ?>
