@@ -135,7 +135,6 @@ class BootstrapNavbar extends Module
         // From the shared per-request configuration (legacy templates build their own)
         $this->Template->breakpointSize = System::getContainer()->get('kiwi.contao.responsive.frontend')->getConfig()->arrBreakpoints[$this->breakpoint]['breakpoint'] ?? null;
 
-        /** @var ModuleModel $objNavigation */
         $objNavigation = ModuleModel::findByPk($this->module);
         $strNavigationClass = null;
 
