@@ -137,14 +137,26 @@ class BootstrapNavbar extends Module
 
         /** @var ModuleModel $objNavigation */
         $objNavigation = ModuleModel::findByPk($this->module);
-        /** @var Module $objNavigationModule */
-        $objNavigationModule = new $GLOBALS['FE_MOD']['navigationMenu'][$objNavigation->type]($objNavigation);
-        $this->Template->navigationHTML = $objNavigationModule->generate();
+        $strNavigationClass = null;
+
+        if (null !== $objNavigation) {
+            $strNavigationClass = $GLOBALS['FE_MOD']['navigationMenu'][$objNavigation->type] ?? null;
+        }
+
+        // A deleted navigation module, or one whose type is no longer a navigation module, leaves the navbar
+        // without navigation instead of breaking the page
+        if (null === $strNavigationClass) {
+            $this->Template->navigationHTML = '';
+        } else {
+            /** @var Module $objNavigationModule */
+            $objNavigationModule = new $strNavigationClass($objNavigation);
+            $this->Template->navigationHTML = $objNavigationModule->generate();
 
         // Customized legacy templates output $this->html at $this->position: feed it from the field
         // for the stored position, so they keep rendering that position (other fields need a template update)
         // will be removed in v2
         $strField = self::HTML_FIELDS[$this->position] ?? null;
         $this->Template->html = null !== $strField ? $this->$strField : '';
+        }
     }
 }

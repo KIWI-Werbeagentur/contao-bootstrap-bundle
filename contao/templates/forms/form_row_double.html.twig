@@ -6,8 +6,7 @@
 {% set widgetPrefix = this.__get('prefix') %}
 
 {% set wrapperAttributes = attrs()
-    .addClass([widgetPrefix, 'form-group', this.class|default])
-    .addClass(this.bootstrapClasses|default, this.addBootstrap|default)
+    .addClass([widgetPrefix, 'form-group', this.class|default, this.rowClasses|default])
     .mergeWith(wrapperAttributes|default)
 %}
 

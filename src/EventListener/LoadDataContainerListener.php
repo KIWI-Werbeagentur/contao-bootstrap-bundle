@@ -36,10 +36,24 @@ class LoadDataContainerListener
         if ($strTable == 'tl_content') {
             PaletteManipulatorExtended::create()
                 ->addField('responsiveRowCols', 'items_legend', PaletteManipulator::POSITION_PREPEND)
-                ->removeField('responsiveColsItems', 'default')
                 ->applyToSubpalette('addResponsiveChildren', 'tl_content')
                 ->applyToPalettes($GLOBALS['responsive']['tl_content']['includePalettes']['container'], 'tl_content');
 
+        }
+        if ($strTable == 'tl_content' || $strTable == 'tl_module') {
+            // The bundle unsets responsiveColsItems (responsiveRowCols replaces it), but responsive-base adds
+            // it to palettes and subpalettes: remove it from all of them
+            foreach (['palettes', 'subpalettes'] as $strType) {
+                foreach ($GLOBALS['TL_DCA'][$strTable][$strType] ?? [] as $strName => $varFields) {
+                    if (!\is_string($varFields) || !str_contains($varFields, 'responsiveColsItems')) {
+                        continue;
+                    }
+
+                    $GLOBALS['TL_DCA'][$strTable][$strType][$strName] = PaletteManipulator::create()
+                        ->removeField('responsiveColsItems')
+                        ->applyToString($varFields, 'subpalettes' === $strType);
+                }
+            }
         }
         if ($strTable == 'tl_layout') {
             $GLOBALS['TL_DCA']['tl_layout']['fields']['framework']['default'] = array_unique(array_merge($GLOBALS['TL_DCA']['tl_layout']['fields']['framework']['default'] ?? [],["layout.css", "responsive.css", "bs_styles"]));

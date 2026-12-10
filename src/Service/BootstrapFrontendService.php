@@ -244,7 +244,7 @@ class BootstrapFrontendService extends ResponsiveFrontendService
         // even when they are all left empty (an unset gutter still falls back through `.row`),
         // but not onto wrappers of element types that have no responsive container settings
         // at all.
-        if ($blnHasGridFields || $arrBootstrapClasses || $arrParentClasses) {
+        if ($blnHasGridFields || $arrParentClasses) {
             return array_merge(['row'], $arrBootstrapClasses, $arrParentClasses);
         }
 
