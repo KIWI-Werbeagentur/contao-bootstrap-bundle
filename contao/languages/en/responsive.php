@@ -1,8 +1,20 @@
 <?php
 
+// What `default` renders here (see BootstrapConfiguration), the base bundle keeps it neutral
+$GLOBALS['TL_LANG']['responsive']['flexDirection']['default'] = "Default - Horizontal [default]";
+$GLOBALS['TL_LANG']['responsive']['flexWrap']['default'] = "Default - Wrap [default]";
+$GLOBALS['TL_LANG']['responsive']['flexItems']['default'] = "Default - Stretch [default]";
+$GLOBALS['TL_LANG']['responsive']['flexContent']['default'] = "Default - Start [default]";
+
 $GLOBALS['TL_LANG']['responsive']['flexContent']['between'] = "Distributed [space-between]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['around'] = "Distributed with half space outside [space-around]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['evenly'] = "Distributed with space outside [space-evenly]";
+
+// Own sets for align-content and align-self (see contao/dca/responsive.php)
+$GLOBALS['TL_LANG']['responsive']['flexAlignContent'] = $GLOBALS['TL_LANG']['responsive']['flexContent'];
+$GLOBALS['TL_LANG']['responsive']['flexAlignContent']['default'] = "Default - Stretch [default]";
+$GLOBALS['TL_LANG']['responsive']['flexAlignSelf'] = $GLOBALS['TL_LANG']['responsive']['flexItems'];
+$GLOBALS['TL_LANG']['responsive']['flexAlignSelf']['default'] = "Default - Automatic [default]";
 
 // Deprecated named buckets on the shared `spacings` reference — shown only while
 // KIWI_BOOTSTRAP_DEPRECATED_SPACINGS keeps them. (The noop sentinel label comes from

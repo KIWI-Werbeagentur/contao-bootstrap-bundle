@@ -122,3 +122,8 @@ $GLOBALS['TL_DCA']['elementGroupSpace']['fields']['responsiveGroupSpacingBottom'
     'reference' => &$GLOBALS['TL_LANG']['responsive']['responsiveGroupSpacingBottom']['options'],
     'sql' => "blob NULL",
 ];
+
+// The base bundle shares one option label set between justify-content and align-content, and
+// one between align-items and align-self. Their `default` renders different values here.
+$GLOBALS['TL_DCA']['container']['fields']['responsiveAlignContent']['reference'] = &$GLOBALS['TL_LANG']['responsive']['flexAlignContent'];
+$GLOBALS['TL_DCA']['column']['fields']['responsiveAlignSelf']['reference'] = &$GLOBALS['TL_LANG']['responsive']['flexAlignSelf'];

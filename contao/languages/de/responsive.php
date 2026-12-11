@@ -1,8 +1,20 @@
 <?php
 
+// What `default` renders here (see BootstrapConfiguration), the base bundle keeps it neutral
+$GLOBALS['TL_LANG']['responsive']['flexDirection']['default'] = "Standard - Horizontal [default]";
+$GLOBALS['TL_LANG']['responsive']['flexWrap']['default'] = "Standard - Umbrechen [default]";
+$GLOBALS['TL_LANG']['responsive']['flexItems']['default'] = "Standard - Wachsend [default]";
+$GLOBALS['TL_LANG']['responsive']['flexContent']['default'] = "Standard - Anfang [default]";
+
 $GLOBALS['TL_LANG']['responsive']['flexContent']['between'] = "Verteilt [space-between]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['around'] = "Verteilt mit halben Platz nach außen [space-around]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['evenly'] = "Verteilt mit Platz nach außen [space-evenly]";
+
+// Own sets for align-content and align-self (see contao/dca/responsive.php)
+$GLOBALS['TL_LANG']['responsive']['flexAlignContent'] = $GLOBALS['TL_LANG']['responsive']['flexContent'];
+$GLOBALS['TL_LANG']['responsive']['flexAlignContent']['default'] = "Standard - Wachsend [default]";
+$GLOBALS['TL_LANG']['responsive']['flexAlignSelf'] = $GLOBALS['TL_LANG']['responsive']['flexItems'];
+$GLOBALS['TL_LANG']['responsive']['flexAlignSelf']['default'] = "Standard - Automatisch [default]";
 
 // Veraltete benannte Buckets auf der gemeinsamen `spacings`-Referenz — nur sichtbar,
 // solange KIWI_BOOTSTRAP_DEPRECATED_SPACINGS sie behält. (Das noop-Label kommt aus
