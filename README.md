@@ -12,8 +12,9 @@
       3. [Wrapping elements: articles, element groups & modules of type list](#article)
       4. [Elements: content elements, form fields & modules](#element)
    3. [Gutters, spacings and gaps](#spacing)
-   4. [Form templates](#formtemplates)
-   5. [Widgets](#widget)
+   4. [Flex settings](#flex)
+   5. [Form templates](#formtemplates)
+   6. [Widgets](#widget)
 
 ## Scope <a name="scope"></a>
 
@@ -251,6 +252,11 @@ For simple customization of the legacy options, you can overwrite the following 
   --spacing-xxl: your_size;
 }
 ```
+
+### Flex settings <a name="flex"></a>
+Direction, wrapping and alignment of rows and columns are backend settings. Their `default` option outputs no class at the smallest breakpoint and relies on Bootstrap's own behaviour there (`.row`: `flex-direction: row`, `flex-wrap: wrap`, `align-items: stretch`, `justify-content: start`, `align-content: stretch`; columns: `align-self: auto`). Above a breakpoint with a setting it outputs the class restoring that behaviour (e.g. `flex-md-wrap`), and the option labels name it.
+
+Theme CSS must therefore not change these properties on `.row` or the columns: the setting would render the theme's value at the smallest breakpoint, Bootstrap's above a set one, and its label would be wrong. Use the backend settings instead.
 
 ### Form templates <a name="formtemplates"></a>
 Every form template ships both as `.html.twig` and as `.html5`, except `form_fieldsetStop`: it

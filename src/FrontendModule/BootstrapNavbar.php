@@ -17,12 +17,29 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * @property string $alt
  * @property string $animation may be '' or '0'
+ * @property string $breakpoint
  * @property Template $Template
  * @property string $inlineSvg used as bool ('1' / '')
  * @property int $module
+ * @property string $position @deprecated, see HTML_FIELDS
+ * @property string|null $navbarHtmlOutBefore
+ * @property string|null $navbarHtmlInBefore
+ * @property string|null $navbarHtmlInAfter
+ * @property string|null $navbarHtmlOutAfter
  */
 class BootstrapNavbar extends Module
 {
+    /**
+     * The custom HTML field for each position, keyed by the values of the legacy `position` select
+     * Will be removed in v2.
+     */
+    public const HTML_FIELDS = [
+        'out::before' => 'navbarHtmlOutBefore',
+        'in::before' => 'navbarHtmlInBefore',
+        'in::after' => 'navbarHtmlInAfter',
+        'out::after' => 'navbarHtmlOutAfter',
+    ];
+
     protected $strTemplate = 'mod_bootstrap_navbar';
 
     public function generate(): string
@@ -84,13 +101,14 @@ class BootstrapNavbar extends Module
             // cacheable asset with width/height. Without a size the original path is output as before.
             if (!$this->Template->inlineSingleSRC && array_filter(StringUtil::deserialize($this->imgSize, true))) {
                 try {
-                    $this->Template->logoPicture = System::getContainer()->get('contao.image.studio')
+                    // The figure for the Twig template, its picture data for legacy html5 templates
+                    $this->Template->logoFigure = System::getContainer()->get('contao.image.studio')
                         ->createFigureBuilder()
                         ->fromFilesModel($objFile)
                         ->setSize($this->imgSize)
                         ->setMetadata(new Metadata([Metadata::VALUE_ALT => (string) $this->alt]))
-                        ->build()
-                        ->getLegacyTemplateData()['picture'];
+                        ->build();
+                    $this->Template->logoPicture = $this->Template->logoFigure->getLegacyTemplateData()['picture'];
                 } catch (\Exception $e) {
                     System::getContainer()->get('monolog.logger.contao')->error($e->getMessage());
                 }
@@ -102,6 +120,20 @@ class BootstrapNavbar extends Module
             $strLocalePrefix = '/' . $objPage->urlPrefix . '/';
         }
         $this->Template->localePrefix = $strLocalePrefix;
+
+        // Twig templates cannot contain the {{env::base_url}} insert tag the legacy template prefixes this
+        // with, so prefix the request's base URL like it does: it keeps a front controller in the URL
+        // (e.g. /preview.php). Without a locale prefix link to the root, not to the current page ("").
+        $objRequest = System::getContainer()->get('request_stack')->getCurrentRequest();
+
+        if (null === $objRequest) {
+            throw new \RuntimeException('The navbar module needs a request to build its home URL.');
+        }
+
+        $this->Template->homeUrl = $objRequest->getBaseUrl() . ($strLocalePrefix ?: '/');
+
+        // From the shared per-request configuration (legacy templates build their own)
+        $this->Template->breakpointSize = System::getContainer()->get('kiwi.contao.responsive.frontend')->getConfig()->arrBreakpoints[$this->breakpoint]['breakpoint'] ?? null;
 
         $objNavigation = ModuleModel::findByPk($this->module);
         $strNavigationClass = null;
@@ -119,5 +151,11 @@ class BootstrapNavbar extends Module
             $objNavigationModule = new $strNavigationClass($objNavigation);
             $this->Template->navigationHTML = $objNavigationModule->generate();
         }
+
+        // Customized legacy templates output $this->html at $this->position: feed it from the field
+        // for the stored position, so they keep rendering that position (other fields need a template update)
+        // will be removed in v2
+        $strField = self::HTML_FIELDS[$this->position] ?? null;
+        $this->Template->html = null !== $strField ? $this->$strField : '';
     }
 }

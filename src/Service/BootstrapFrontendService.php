@@ -123,7 +123,7 @@ class BootstrapFrontendService extends ResponsiveFrontendService
      *
      * @return list<string>
      */
-    public function getSpacingClasses(string|null $strData, string $strDirection = ""): array
+    public function getSpacingClasses(?string $strData, string $strDirection = ""): array
     {
         return $this->resolveSpacingClasses(
             $strData,
@@ -138,7 +138,7 @@ class BootstrapFrontendService extends ResponsiveFrontendService
      *
      * @return list<string>
      */
-    public function getGroupSpacingClasses(string|null $strData, string $strDirection = ""): array
+    public function getGroupSpacingClasses(?string $strData, string $strDirection = ""): array
     {
         return $this->resolveSpacingClasses(
             $strData,
@@ -146,10 +146,11 @@ class BootstrapFrontendService extends ResponsiveFrontendService
             $strDirection === 'b' ? 'groupBottom' : 'groupTop',
         );
     }
+
     /**
      * @return list<string>
      */
-    private function resolveSpacingClasses(string|null $strData, string $strDirection, string $partial): array
+    private function resolveSpacingClasses(?string $strData, string $strDirection, string $partial): array
     {
         // When this partial's configured default is `noop`, a field resolving to the
         // `default` option must also render nothing — exclude it alongside the noop
@@ -171,7 +172,7 @@ class BootstrapFrontendService extends ResponsiveFrontendService
      *
      * @return list<string>
      */
-    public function getSpacingTopClasses(string|null $strData): array
+    public function getSpacingTopClasses(?string $strData): array
     {
         return $this->getSpacingClasses($strData, 't');
     }
@@ -181,7 +182,7 @@ class BootstrapFrontendService extends ResponsiveFrontendService
      *
      * @return list<string>
      */
-    public function getSpacingBottomClasses(string|null $strData): array
+    public function getSpacingBottomClasses(?string $strData): array
     {
         return $this->getSpacingClasses($strData, 'b');
     }

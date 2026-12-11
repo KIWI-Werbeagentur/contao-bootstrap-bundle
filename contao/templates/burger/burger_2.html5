@@ -8,7 +8,7 @@
         </filter>
     </defs>
 </svg>
-<div class="burger__wrapper">
+<span class="burger__wrapper">
     <svg class="burger__icon" version="1.1" height="100" width="100" viewBox="0 0 100 100">
         <path class="burger__line burger__line--1" d="M 30,65 H 70"/>
         <path class="burger__line burger__line--2"
@@ -20,4 +20,4 @@
         <path class="burger__line" d="M 34,32 L 66,68"/>
         <path class="burger__line" d="M 66,32 L 34,68"/>
     </svg>
-</div>
+</span>
