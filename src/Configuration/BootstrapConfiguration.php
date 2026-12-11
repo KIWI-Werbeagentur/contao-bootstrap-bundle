@@ -62,6 +62,13 @@ class BootstrapConfiguration extends ResponsiveConfiguration
     /** @var array<string, int|string>  */
     protected array $arrColsDefaults = ['xs' => 12];
 
+    /**
+     * The order select offers `default` (see $arrOrder), the base digit field of responsive-base does not
+     *
+     * @var array<string, int|string>
+     */
+    protected array $arrOrderDefaults = ['xs' => 'default'];
+
     /** @var array<int|string, string>  */
     protected array $arrOffsets = [
         'none' => 'offset{{modifier}}-0',
