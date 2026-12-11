@@ -140,8 +140,8 @@ if (isset($GLOBALS['TL_LANG']['responsive']['responsiveGutterLayoutFooter']['opt
 }
 
 $GLOBALS['TL_LANG']['responsive']['responsiveRowGap'] = [
-    0 => 'Vertikaler Abstand zwischen Reihen <span style="color: #7f7f7f">[gy]</span>',
-    1 => 'Bootstrap row-gap je Viewport. Wirkt zwischen umgebrochenen Reihen innerhalb des Containers.',
+    0 => 'Vertikaler Abstand zwischen Zeilen <span style="color: #7f7f7f">[gy]</span>',
+    1 => 'Bootstrap row-gap je Viewport. Wirkt zwischen umgebrochenen Zeilen innerhalb des Containers.',
     // Optionslabels werden aus der kiwi_bootstrap.grid.row-gap-Konfiguration abgeleitet.
     'options' => Kiwi\Contao\BootstrapBundle\Configuration\BootstrapConfiguration::subsystemOptionLabels('row-gap', ','),
 ];
