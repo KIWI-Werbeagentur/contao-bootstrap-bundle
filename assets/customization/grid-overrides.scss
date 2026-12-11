@@ -49,6 +49,8 @@
   margin-left:  auto;
 }
 
+// Do not change flex-direction, flex-wrap or the alignment of rows here or in theme CSS:
+// they are backend settings whose `default` relies on Bootstrap's behaviour (see README, "Flex settings").
 @mixin make-row($gutter: $grid-gutter-width) {
   --#{$prefix}gutter-x: #{$gutter};
   --#{$prefix}gutter-y: 0;
