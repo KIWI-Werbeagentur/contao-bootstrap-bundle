@@ -5,7 +5,7 @@
     <?php $this->block('inner'); ?>
     <div class="navbar__container mod_bootstrapNavbar__container container-fluid">
         <?php if ($this->inlineSingleSRC || $this->singleSRC): ?>
-            <a class="navbar__brand navbar-brand" href="{{env::base_url}}<?= $this->localePrefix ?>"<?php if ($this->inlineSingleSRC): ?> aria-label="<?= \Contao\StringUtil::specialchars($this->alt) ?>"<?php endif; ?>>
+            <a class="navbar__brand navbar-brand" href="<?= $this->homeUrl ?: '/' ?>"<?php if ($this->inlineSingleSRC): ?> aria-label="<?= \Contao\StringUtil::specialchars($this->alt) ?>"<?php endif; ?>>
                 <?php if ($this->inlineSingleSRC): ?>
                     <?= $this->inlineSingleSRC ?>
                 <?php elseif ($this->logoPicture): ?>

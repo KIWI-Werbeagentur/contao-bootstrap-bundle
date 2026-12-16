@@ -103,6 +103,10 @@ class BootstrapNavbar extends Module
         }
         $this->Template->localePrefix = $strLocalePrefix;
 
+        // Link of the logo: the start page of the website (with the language prefix, if any). The former
+        // {{env::base_url}} is empty in Contao 5 and left the link without a target (href="").
+        $this->Template->homeUrl = $strLocalePrefix ?: '/';
+
         $objNavigation = ModuleModel::findByPk($this->module);
         $strNavigationClass = null;
 
