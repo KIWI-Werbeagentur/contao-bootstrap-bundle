@@ -50,11 +50,19 @@ class BootstrapNavbar extends Module
             $GLOBALS['TL_FRAMEWORK_CSS'][] = 'bundles/kiwibootstrap/burger.css';
         }
 
+        $objRequest = System::getContainer()->get('request_stack')->getCurrentRequest();
+
+        if (null === $objRequest) {
+            throw new \RuntimeException('The navbar module needs a request to build its logo URLs.');
+        }
+
         $objFile = FilesModel::findByPk($this->singleSRC);
 
         if ($objFile !== null) {
             $strAbsolutePath = System::getContainer()->getParameter('kernel.project_dir') . '/' . $objFile->path;
-            $this->Template->singleSRC = $objFile->path;
+            // Root-relative, so the logo also loads in layouts without a <base> tag (modern 5.7 layouts)
+            // on pages below the root, e.g. /de/ or /folder/page.html
+            $this->Template->singleSRC = $objRequest->getBasePath() . '/' . $objFile->path;
 
             // Add a cache-busting parameter derived from the file's mtime, like Contao does for
             // layout scripts and stylesheets, so a replaced logo is not served from the cache.
@@ -107,12 +115,6 @@ class BootstrapNavbar extends Module
         // the request's base URL like the former {{env::base_url}}: it keeps a subfolder and a front
         // controller in the URL (e.g. /preview.php). Without a locale prefix link to the root, not to the
         // current page ("").
-        $objRequest = System::getContainer()->get('request_stack')->getCurrentRequest();
-
-        if (null === $objRequest) {
-            throw new \RuntimeException('The navbar module needs a request to build its home URL.');
-        }
-
         $this->Template->homeUrl = $objRequest->getBaseUrl() . ($strLocalePrefix ?: '/');
 
         $objNavigation = ModuleModel::findByPk($this->module);
